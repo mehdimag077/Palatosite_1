@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palato Coffee | Кофейня в Шали</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'cafe/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>PALATO<span>coffee</span></h1>
+                <p>г. Шали</p>
+            </div>
+            <nav class="nav">
+                <a href="#about">О нас</a>
+                <a href="#menu">Меню</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>PALATO</h2>
+            <h2><p>Кофейня в самом сердце Шали</p></h2>
+            <a href="#menu" class="btn">Смотреть меню</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">О нас</h2>
+            <h2><p>Palato Coffee — уютная кофейня в городе Шали, Чеченская Республика. Мы готовим для вас ароматный кофе по лучшим рецептам, свежие десерты и создаём атмосферу, в которую хочется возвращаться. Наши бариста — настоящие профессионалы своего дела. Ждём вас каждый день!</p></h2>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+
+            <div class="menu-category">
+                <h3>Кофе</h3>
+                <div class="menu-grid">
+                    {% for coffee in coffees %}
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <h4>{{ coffee.name }}</h4>
+                            <p>{{ coffee.description }}</p>
+                            <span class="price">{{ coffee.price }} ₽</span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="empty-message">Скоро добавим кофе в меню</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>Десерты</h3>
+                <div class="menu-grid">
+                    {% for dessert in desserts %}
+                    <div class="menu-item">
+                        <h4>{{ dessert.name }}</h4>
+                        <p>{{ dessert.description }}</p>
+                        <span class="price">{{ dessert.price }} ₽</span>
+                    </div>
+                    {% empty %}
+                    <p class="empty-message">Скоро добавим десерты</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерея</h2>
+            <div class="gallery-grid">
+                {% for img in gallery %}
+                <div class="gallery-item">
+                    <img src="{{ img.image.url }}" alt="{{ img.title }}">
+                </div>
+                {% empty %}
+                <p class="empty-message">Фотографии скоро появятся</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-info">
+                {% if contact %}
+                <p>📍 {{ contact.address }}</p>
+                <p>📞 {{ contact.phone }}</p>
+                <p>✉️ {{ contact.email }}</p>
+                <p>🕐 {{ contact.work_hours }}</p>
+                {% if contact.instagram %}
+                <p>📷 <a href="{{ contact.instagram }}" target="_blank">Instagram</a></p>
+                {% endif %}
+                {% if contact.telegram %}
+                <p>💬 <a href="{{ contact.telegram }}" target="_blank">Telegram</a></p>
+                {% endif %}
+                {% else %}
+                <p>📍 г. Шали, ул. Кадырова 132а</p>
+                <p>📞 +7 (928) 646-78-88</p>
+                <p>✉️ info@palato.ru</p>
+                <p>🕐 Ежедневно 8:00 - 01:00</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Palato Coffee | г. Шали, Чеченская Республика</p>
+        </div>
+    </footer>
+</body>
+</html>
