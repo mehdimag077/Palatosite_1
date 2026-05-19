@@ -1,126 +1,455 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Palato Coffee | Кофейня в Шали</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'cafe/css/style.css' %}">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=yes">
+    <title>PALATO Coffee | Кофейня в Шали</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #F8F4EE; color: #2C1B18; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        section { padding: 80px 0; }
+
+        /* ЗАГОЛОВКИ */
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2C1B18;
+            font-family: 'Playfair Display', serif;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #C67B4B;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ХЕДЕР */
+        header {
+            background: rgba(44, 27, 24, 0.98);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(198, 123, 75, 0.3);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo i { font-size: 32px; color: #C67B4B; }
+        .logo h1 { font-size: 28px; font-weight: 800; color: #F5E6D3; font-family: 'Playfair Display', serif; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #F5E6D3; font-weight: 500; transition: 0.3s; font-size: 1rem; position: relative; }
+        .nav-links a:after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #C67B4B; transition: width 0.3s; }
+        .nav-links a:hover:after { width: 100%; }
+        .nav-links a:hover { color: #C67B4B; }
+        .burger { display: none; font-size: 28px; cursor: pointer; color: #F5E6D3; }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(44,27,24,0.75), rgba(44,27,24,0.6)), url('https://avatars.mds.yandex.net/get-altay/14811824/2a0000019740ee8003ed4c559c0f30a517fe/XXL_height');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .hero-text { width: 100%; max-width: 800px; margin: 0 auto; }
+        .hero-text i { font-size: 56px; color: #C67B4B; margin-bottom: 20px; display: inline-block; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .hero-text h2 { font-size: 52px; margin-bottom: 20px; font-family: 'Playfair Display', serif; color: #F5E6D3; }
+        .hero-text p { font-size: 18px; margin-bottom: 35px; opacity: 0.9; color: #F5E6D3; }
+        .btn {
+            background: linear-gradient(135deg, #C67B4B 0%, #A55A3A 100%);
+            color: #1A0F0C;
+            padding: 15px 42px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .btn:hover { background: linear-gradient(135deg, #E0A87E 0%, #C67B4B 100%); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+
+        /* О НАС */
+        .about { background: #F8F4EE; }
+        .about-grid { display: flex; gap: 60px; align-items: center; flex-wrap: wrap; }
+        .about-text { flex: 1; }
+        .about-text p { font-size: 17px; margin-bottom: 20px; line-height: 1.6; color: #3E2A24; }
+        .about-feature { display: flex; gap: 30px; margin-top: 35px; flex-wrap: wrap; }
+        .about-feature div { text-align: center; flex: 1; min-width: 100px; transition: transform 0.3s; }
+        .about-feature div:hover { transform: translateY(-5px); }
+        .about-feature i { font-size: 36px; color: #C67B4B; margin-bottom: 10px; display: block; }
+        .about-feature p { font-size: 14px; font-weight: 600; margin: 0; }
+        .about-img { flex: 1; }
+        .about-img img { width: 100%; border-radius: 28px; box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .about-img img:hover { transform: scale(1.02); }
+
+        /* МЕНЮ — СВЕТЛЫЙ ФОН */
+        .menu { background: #F8F4EE; }
+        .menu-category { margin-bottom: 60px; }
+        .menu-category h3 { font-size: 28px; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #C67B4B; display: inline-block; font-family: 'Playfair Display', serif; color: #2C1B18; }
+        .menu-category h3 span { font-size: 14px; color: #C67B4B; margin-left: 12px; font-weight: normal; }
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        .menu-item {
+            background: white;
+            border: 1px solid #E8DDD2;
+            padding: 22px;
+            border-radius: 24px;
+            transition: all 0.25s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .menu-item:hover {
+            transform: translateY(-4px);
+            border-color: #C67B4B;
+            box-shadow: 0 15px 30px -8px rgba(0,0,0,0.1);
+        }
+        .menu-item h4 { font-size: 20px; margin-bottom: 8px; font-family: 'Playfair Display', serif; color: #2C1B18; }
+        .menu-item p { color: #6B5A4E; font-size: 14px; margin-bottom: 12px; }
+        .price { font-weight: 700; color: #C67B4B; font-size: 20px; }
+
+        /* ГАЛЕРЕЯ — ТЁМНЫЙ ФОН ДЛЯ КОНТРАСТА */
+        .gallery { background: #2C1B18; }
+        .gallery .section-title { color: #F5E6D3; }
+        .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 25px; }
+        .gallery-item { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 1/1; cursor: pointer; box-shadow: 0 15px 25px -8px rgba(0,0,0,0.3); transition: 0.3s; }
+        .gallery-item:hover { transform: scale(1.02); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .overlay-text { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(44,27,24,0.95) 0%, rgba(44,27,24,0) 100%); color: #F5E6D3; padding: 25px 20px 20px; text-align: center; font-size: 20px; font-weight: 600; font-family: 'Playfair Display', serif; backdrop-filter: blur(2px); }
+
+        /* КОНТАКТЫ */
+        .contacts { background: #F8F4EE; border-top: 1px solid #E8DDD2; }
+        .contacts .section-title { color: #2C1B18; }
+        .contacts-wrapper { display: flex; gap: 40px; flex-direction: column; }
+        .contacts-info { background: white; padding: 40px; border-radius: 28px; border: 1px solid #E8DDD2; transition: 0.3s; }
+        .contacts-info:hover { box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08); }
+        .contacts-info h3 { font-size: 28px; margin-bottom: 30px; text-align: center; font-family: 'Playfair Display', serif; color: #2C1B18; }
+        .contact-detail { display: flex; align-items: center; gap: 18px; margin-bottom: 25px; flex-wrap: wrap; }
+        .contact-detail i { font-size: 24px; color: #C67B4B; width: 32px; }
+        .contact-detail span, .contact-detail a { font-size: 16px; color: #4A3B32; text-decoration: none; transition: 0.3s; }
+        .contact-detail a:hover { color: #C67B4B; }
+        .quick-buttons { display: flex; gap: 18px; margin-top: 35px; flex-wrap: wrap; justify-content: center; }
+        .quick-btn { background: linear-gradient(135deg, #C67B4B 0%, #A55A3A 100%); color: white; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; transition: all 0.3s; }
+        .quick-btn:hover { background: linear-gradient(135deg, #E0A87E 0%, #C67B4B 100%); transform: translateY(-3px); }
+        .social-icons { display: flex; gap: 25px; margin-top: 40px; justify-content: center; }
+        .social-icons a { width: 48px; height: 48px; background: #F0EBE5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #C67B4B; font-size: 22px; transition: 0.3s; }
+        .social-icons a:hover { background: #C67B4B; color: white; transform: translateY(-5px); }
+        .map { border-radius: 28px; overflow: hidden; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); }
+        .map iframe { width: 100%; height: 350px; border: none; }
+
+        footer { background: #E8DDD2; text-align: center; padding: 30px; font-size: 13px; color: #6B5A4E; }
+
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.96); z-index: 2000; justify-content: center; align-items: center; cursor: pointer; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 16px; box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+        .lightbox-close { position: absolute; top: 25px; right: 35px; font-size: 45px; color: white; cursor: pointer; transition: 0.3s; }
+        .lightbox-close:hover { color: #C67B4B; transform: scale(1.1); }
+
+        @media (min-width: 768px) {
+            .menu-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .contacts-wrapper { flex-direction: row; }
+            .hero-text h2 { font-size: 64px; }
+        }
+
+        @media (max-width: 480px) {
+            section { padding: 60px 0; }
+            .hero-text h2 { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .menu-category h3 { font-size: 24px; }
+            .quick-btn { padding: 10px 18px; font-size: 13px; }
+        }
+
+        @media (max-width: 768px) {
+            .burger { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: #2C1B18;
+                flex-direction: column;
+                align-items: center;
+                padding: 35px;
+                transition: 0.3s;
+                gap: 25px;
+                border-bottom: 1px solid #C67B4B;
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .nav-links a { font-size: 18px; color: #F5E6D3; }
+        }
+    </style>
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="logo">
-                <h1>PALATO<span>coffee</span></h1>
-                <p>г. Шали</p>
-            </div>
-            <nav class="nav">
-                <a href="#about">О нас</a>
-                <a href="#menu">Меню</a>
-                <a href="#gallery">Галерея</a>
-                <a href="#contacts">Контакты</a>
-            </nav>
-        </div>
-    </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h2>PALATO</h2>
-            <h2><p>Кофейня в самом сердце Шали</p></h2>
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <i class="fas fa-mug-hot"></i>
+            <h1>PALATO</h1>
+        </div>
+        <div class="burger" id="burgerBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </div>
+</header>
+
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-text">
+            <i class="fas fa-leaf"></i>
+            <h2>Кофейня в самом сердце Шали</h2>
+            <p>Ароматный кофе, уютная атмосфера и домашние десерты. Ваше любимое место в городе.</p>
             <a href="#menu" class="btn">Смотреть меню</a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">О нас</h2>
-            <h2><p>Palato Coffee — уютная кофейня в городе Шали, Чеченская Республика. Мы готовим для вас ароматный кофе по лучшим рецептам, свежие десерты и создаём атмосферу, в которую хочется возвращаться. Наши бариста — настоящие профессионалы своего дела. Ждём вас каждый день!</p></h2>
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">О нас</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Мы — <strong>PALATO</strong>, уютная кофейня, где ценят качество и душевность. Зерно от лучших обжарщиков, свежая выпечка и приветливый персонал ждут вас каждый день.</p>
+                <p>Проведите утро с нами — неспешно, вкусно, по-домашнему. Кофейня расположена в самом центре Шали.</p>
+                <div class="about-feature">
+                    <div><i class="fas fa-seedling"></i><p>Натуральные ингредиенты</p></div>
+                    <div><i class="fas fa-heart"></i><p>Домашние рецепты</p></div>
+                    <div><i class="fas fa-clock"></i><p>До 01:00</p></div>
+                </div>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Интерьер кофейни">
+            </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="menu" class="menu">
-        <div class="container">
-            <h2 class="section-title">Наше меню</h2>
+<!-- МЕНЮ — СВЕТЛЫЙ ФОН -->
+<section id="menu" class="menu">
+    <div class="container">
+        <h2 class="section-title">Наше меню</h2>
 
-            <div class="menu-category">
-                <h3>Кофе</h3>
+        <div class="menu-category">
+            <h3>☕ КЛАССИКА <span>CLASSIC</span></h3>
+            <div class="menu-grid">
+                <div class="menu-item"><h4>Эспрессо</h4><p>Насыщенный, с плотной пенкой</p><span class="price">100/180 ₽</span></div>
+                <div class="menu-item"><h4>Эспрессо Комбо</h4><p>Двойная порция эспрессо</p><span class="price">250/280 ₽</span></div>
+                <div class="menu-item"><h4>Американо</h4><p>Эспрессо с горячей водой</p><span class="price">200 ₽</span></div>
+                <div class="menu-item"><h4>Капучино</h4><p>Баланс кофе и нежного молока</p><span class="price">220/260 ₽</span></div>
+                <div class="menu-item"><h4>Флэт-Уайт</h4><p>Двойной эспрессо с микропеной</p><span class="price">250 ₽</span></div>
+                <div class="menu-item"><h4>Латте</h4><p>Нежный, молочный, уютный</p><span class="price">250 ₽</span></div>
+                <div class="menu-item"><h4>Раф Классический</h4><p>Сливочно-кофейный вкус</p><span class="price">300 ₽</span></div>
+                <div class="menu-item"><h4>Раф Цитрусовый</h4><p>Свежесть апельсина</p><span class="price">320 ₽</span></div>
+                <div class="menu-item"><h4>Раф Вишневая-Панакота</h4><p>Десертный вкус</p><span class="price">320 ₽</span></div>
+                <div class="menu-item"><h4>Раф Малина-Кокос</h4><p>Ягодно-тропический микс</p><span class="price">320 ₽</span></div>
+                <div class="menu-item"><h4>Раф Фисташковый</h4><p>Нежный ореховый вкус</p><span class="price">320 ₽</span></div>
+                <div class="menu-item"><h4>Раф Лимонный Тарт</h4><p>Кисло-сладкий, освежающий</p><span class="price">320 ₽</span></div>
+                <div class="menu-item"><h4>Раф Урбеч Горячий</h4><p>С ореховой пастой</p><span class="price">300 ₽</span></div>
+                <div class="menu-item"><h4>Мокко</h4><p>Кофе с шоколадом и молоком</p><span class="price">280/320 ₽</span></div>
+                <div class="menu-item"><h4>Горячий Шоколад</h4><p>Густой, насыщенный</p><span class="price">200/250 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>🧊 ХОЛОДНЫЙ КОФЕ <span>ICE COFFEE</span></h3>
+            <div class="menu-grid">
+                <div class="menu-item"><h4>Айс-Латте</h4><p>Освежающий холодный латте</p><span class="price">300 ₽</span></div>
+                <div class="menu-item"><h4>Айс-Урбеч</h4><p>С ореховой пастой на льду</p><span class="price">340 ₽</span></div>
+                <div class="menu-item"><h4>Бамбл Апельсин</h4><p>Кофе + апельсиновый сок</p><span class="price">420 ₽</span></div>
+                <div class="menu-item"><h4>Бамбл Яблоко</h4><p>Кофе + яблочный сок</p><span class="price">420 ₽</span></div>
+                <div class="menu-item"><h4>Бамбл Ананас</h4><p>Кофе + ананасовый сок</p><span class="price">460 ₽</span></div>
+                <div class="menu-item"><h4>Бамбл Грейпфрут</h4><p>Кофе + грейпфрутовый сок</p><span class="price">460 ₽</span></div>
+                <div class="menu-item"><h4>Бамбл Апельсин-Гранат</h4><p>Двойной фруктовый вкус</p><span class="price">420 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>🍋 ЛИМОНАДЫ <span>LEMONADES</span></h3>
+            <div class="menu-grid">
+                <div class="menu-item"><h4>Голубая Лагуна</h4><p>Освежающий цитрус</p><span class="price">250 ₽</span></div>
+                <div class="menu-item"><h4>Мохито Классический</h4><p>Мята, лайм, содовая</p><span class="price">250 ₽</span></div>
+                <div class="menu-item"><h4>Мохито Клубничный</h4><p>Ягодный микс</p><span class="price">250 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>🥤 ФРЕШИ <span>FRESH</span></h3>
+            <div class="menu-grid">
+                <div class="menu-item"><h4>Фреш Апельсиновый</h4><p>100% свежевыжатый</p><span class="price">350 ₽</span></div>
+                <div class="menu-item"><h4>Фреш Яблочный</h4><p>Сладкий</p><span class="price">350 ₽</span></div>
+                <div class="menu-item"><h4>Фреш Морковный</h4><p>Заряд энергии</p><span class="price">350 ₽</span></div>
+                <div class="menu-item"><h4>Фреш Ананасовый</h4><p>Тропический</p><span class="price">400 ₽</span></div>
+                <div class="menu-item"><h4>Фреш Грейпфрут</h4><p>Горьковато-сладкий</p><span class="price">400 ₽</span></div>
+                <div class="menu-item"><h4>Фреш Микс</h4><p>Ассорти</p><span class="price">350/380 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>🍵 ЧАЙ <span>TEA'S</span></h3>
+            <div class="menu-grid">
+                <div class="menu-item"><h4>Ассам</h4><p>Крепкий чёрный чай</p><span class="price">100 ₽</span></div>
+                <div class="menu-item"><h4>Дикая Вишня</h4><p>Фруктовый, ягодный</p><span class="price">100 ₽</span></div>
+                <div class="menu-item"><h4>Великий Князь</h4><p>Элитный чёрный</p><span class="price">100 ₽</span></div>
+                <div class="menu-item"><h4>Лев</h4><p>Насыщенный</p><span class="price">100 ₽</span></div>
+                <div class="menu-item"><h4>Зелёный с Жасмином</h4><p>Ароматный</p><span class="price">100 ₽</span></div>
+                <div class="menu-item"><h4>Чайник Заварной</h4><p>Все чаи в заварнике</p><span class="price">250 ₽</span></div>
+                <div class="menu-item"><h4>Ягодный</h4><p>Авторский</p><span class="price">150 ₽</span></div>
+                <div class="menu-item"><h4>Облепиховый</h4><p>Авторский</p><span class="price">150 ₽</span></div>
+                <div class="menu-item"><h4>Чайник Авторский</h4><p>В заварнике</p><span class="price">450 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>⚡ ТОНИКИ <span>TONIC</span></h3>
+            <div class="menu-grid">
+                <div class="menu-item"><h4>Тоник Рэд-Булл</h4><p>Энергетик</p><span class="price">320 ₽</span></div>
+                <div class="menu-item"><h4>Тоник Рэд-Булл без сахара</h4><p>Без сахара</p><span class="price">340 ₽</span></div>
+                <div class="menu-item"><h4>Тоник Адреналин</h4><p>Бодрящий</p><span class="price">280 ₽</span></div>
+                <div class="menu-item"><h4>Тоник Классический</h4><p>Хинный</p><span class="price">280 ₽</span></div>
+                <div class="menu-item"><h4>Тоник Гранатовый</h4><p>Ягодный</p><span class="price">300 ₽</span></div>
+                <div class="menu-item"><h4>Колд-Брю</h4><p>Холодное заваривание</p><span class="price">350 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>🌸 СЕЗОННОЕ МЕНЮ <span>SEASONAL</span></h3>
+            <div style="margin-bottom: 30px;">
+                <h4 style="font-size: 22px; color: #C67B4B; margin-bottom: 15px;">🍹 МОКТЕЙЛИ</h4>
                 <div class="menu-grid">
-                    {% for coffee in coffees %}
-                    <div class="menu-item">
-                        <div class="menu-info">
-                            <h4>{{ coffee.name }}</h4>
-                            <p>{{ coffee.description }}</p>
-                            <span class="price">{{ coffee.price }} ₽</span>
-                        </div>
-                    </div>
-                    {% empty %}
-                    <p class="empty-message">Скоро добавим кофе в меню</p>
-                    {% endfor %}
+                    <div class="menu-item"><h4>Вайт-Пич</h4><p>Персиковый коктейль</p><span class="price">320 ₽</span></div>
+                    <div class="menu-item"><h4>Сакура</h4><p>Цветочный</p><span class="price">320 ₽</span></div>
+                    <div class="menu-item"><h4>Тропический</h4><p>Экзотический</p><span class="price">320 ₽</span></div>
+                    <div class="menu-item"><h4>Грин-Форест</h4><p>Свежий</p><span class="price">320 ₽</span></div>
+                    <div class="menu-item"><h4>Дюшес</h4><p>Грушевый</p><span class="price">320 ₽</span></div>
                 </div>
             </div>
-
-            <div class="menu-category">
-                <h3>Десерты</h3>
+            <div style="margin-bottom: 30px;">
+                <h4 style="font-size: 22px; color: #C67B4B; margin-bottom: 15px;">🍋 ЛИМОНАДЫ</h4>
                 <div class="menu-grid">
-                    {% for dessert in desserts %}
-                    <div class="menu-item">
-                        <h4>{{ dessert.name }}</h4>
-                        <p>{{ dessert.description }}</p>
-                        <span class="price">{{ dessert.price }} ₽</span>
-                    </div>
-                    {% empty %}
-                    <p class="empty-message">Скоро добавим десерты</p>
-                    {% endfor %}
+                    <div class="menu-item"><h4>Манго-Маракуйя</h4><p>Тропический дуэт</p><span class="price">250 ₽</span></div>
+                    <div class="menu-item"><h4>Малина-Маракуйя</h4><p>Кисло-сладкий</p><span class="price">250 ₽</span></div>
+                    <div class="menu-item"><h4>Грейпфрут-Малина</h4><p>Ягодный</p><span class="price">250 ₽</span></div>
+                    <div class="menu-item"><h4>Ягодный</h4><p>Микс ягод</p><span class="price">250 ₽</span></div>
+                    <div class="menu-item"><h4>Яблоко-Киви</h4><p>Зелёное освежение</p><span class="price">250 ₽</span></div>
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size: 22px; color: #C67B4B; margin-bottom: 15px;">🧋 ХОЛОДНЫЕ ЧАИ</h4>
+                <div class="menu-grid">
+                    <div class="menu-item"><h4>Ягодно-Облепиховый</h4><p>Освежающий</p><span class="price">280 ₽</span></div>
+                    <div class="menu-item"><h4>Ягодно-Зелёный</h4><p>Зелёный чай с ягодами</p><span class="price">280 ₽</span></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <h2 class="section-title">Галерея</h2>
-            <div class="gallery-grid">
-                {% for img in gallery %}
-                <div class="gallery-item">
-                    <img src="{{ img.image.url }}" alt="{{ img.title }}">
-                </div>
-                {% empty %}
-                <p class="empty-message">Фотографии скоро появятся</p>
-                {% endfor %}
+<section id="gallery" class="gallery">
+    <div class="container">
+        <h2 class="section-title">Галерея</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-image="https://avatars.mds.yandex.net/get-altay/15416005/2a00000198ae120d6c991d1909387169fc7d/XXXL">
+                <img src="https://avatars.mds.yandex.net/get-altay/15416005/2a00000198ae120d6c991d1909387169fc7d/XXXL" alt="Интерьер">
+                <div class="overlay-text">Интерьер</div>
+            </div>
+            <div class="gallery-item" data-image="https://avatars.mds.yandex.net/get-altay/16161139/2a00000198ae11b568ac1edd1b5a6beb24f0/XXXL">
+                <img src="https://avatars.mds.yandex.net/get-altay/16161139/2a00000198ae11b568ac1edd1b5a6beb24f0/XXXL" alt="Кофе">
+                <div class="overlay-text">Кофе</div>
+            </div>
+            <div class="gallery-item" data-image="https://i.imgur.com/KaLgdiC.jpeg">
+                <img src="https://i.imgur.com/KaLgdiC.jpeg" alt="Атмосфера">
+                <div class="overlay-text">Атмосфера</div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="contacts" class="contacts">
-        <div class="container">
-            <h2 class="section-title">Контакты</h2>
+<section id="contacts" class="contacts">
+    <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contacts-wrapper">
             <div class="contacts-info">
-                {% if contact %}
-                <p>📍 {{ contact.address }}</p>
-                <p>📞 {{ contact.phone }}</p>
-                <p>✉️ {{ contact.email }}</p>
-                <p>🕐 {{ contact.work_hours }}</p>
-                {% if contact.instagram %}
-                <p>📷 <a href="{{ contact.instagram }}" target="_blank">Instagram</a></p>
-                {% endif %}
-                {% if contact.telegram %}
-                <p>💬 <a href="{{ contact.telegram }}" target="_blank">Telegram</a></p>
-                {% endif %}
-                {% else %}
-                <p>📍 г. Шали, ул. Кадырова 132а</p>
-                <p>📞 +7 (928) 646-78-88</p>
-                <p>✉️ info@palato.ru</p>
-                <p>🕐 Ежедневно 8:00 - 01:00</p>
-                {% endif %}
+                <h3>Ждём вас в гости</h3>
+                <div class="contact-detail"><i class="fas fa-location-dot"></i><span>г. Шали, ул. Кадырова, 132а</span></div>
+                <div class="contact-detail"><i class="fas fa-clock"></i><span>Ежедневно: 08:00 – 01:00</span></div>
+                <div class="contact-detail"><i class="fas fa-phone-alt"></i><span><a href="tel:+79286467888">+7 (928) 646-78-88</a></span></div>
+                <div class="quick-buttons">
+                    <a href="tel:+79286467888" class="quick-btn"><i class="fas fa-phone"></i> Позвонить</a>
+                    <a href="https://yandex.ru/maps/?text=Шали+Кадырова+132а" target="_blank" class="quick-btn"><i class="fas fa-map-marker-alt"></i> Маршрут</a>
+                    <a href="https://wa.me/79286467888" target="_blank" class="quick-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+                <div class="social-icons">
+                    <a href="https://instagram.com/palato_coffee" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/79286467888" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="map">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=45.9019,43.1488&z=17&pt=45.9019,43.1488,flag&l=map" allowfullscreen></iframe>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Palato Coffee | г. Шали, Чеченская Республика</p>
-        </div>
-    </footer>
+<footer>
+    <div class="container">
+        <p>PALATO Coffee · ул. Кадырова, 132а</p>
+        <p>Ежедневно 08:00 – 01:00 | <a href="tel:+79286467888" style="color:#6B5A4E; text-decoration:none;">+7 (928) 646-78-88</a></p>
+    </div>
+</footer>
+
+<div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<script>
+    const burger = document.getElementById('burgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    burger.addEventListener('click', () => navMenu.classList.toggle('active'));
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('active')));
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const img = item.querySelector('img');
+            if(img) { lightboxImg.src = img.src; lightbox.classList.add('active'); }
+        });
+    });
+
+    closeBtn.addEventListener('click', () => { lightbox.classList.remove('active'); lightboxImg.src = ''; });
+    lightbox.addEventListener('click', (e) => { if(e.target === lightbox) { lightbox.classList.remove('active'); lightboxImg.src = ''; } });
+</script>
 </body>
 </html>
